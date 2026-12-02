@@ -5,12 +5,11 @@
   "main": "index.js",
   "scripts": {
     "start": "node ai/launcher.js",
-    "start:legacy": "node index.js",
-    "test": "node --test"
+    "start:legacy": "node ai/launcher.js",
+    "test": "node --test",
+    "ai:diagnostic": "node ai/diagnostic.js"
   },
-  "engines": {
-    "node": ">=20.0.0"
-  },
+  "engines": { "node": ">=20.0.0" },
   "dependencies": {
     "discord.js": "^14.16.3",
     "dotenv": "^16.4.5",
