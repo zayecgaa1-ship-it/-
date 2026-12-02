@@ -1,45 +1,45 @@
 # Arise Crossover AI add-on setup
 
-The AI add-on runs beside the existing donation and leaderboard bot and does not replace any existing MongoDB collections or Discord commands.
+The AI add-on is loaded by the normal `npm start` entry point and uses the existing MongoDB connection. It does not replace or reset any existing collections, donation records, leaderboard messages, roles, or Discord commands.
 
-## VeloHost startup
+## Pelican startup
 
-Set the startup command to:
+Use Node.js 20 or newer and set the startup command to `npm start`. Install dependencies with `npm install` (or `npm ci` if a lockfile is present). Do not use `node index.js`, because that bypasses the AI listener bootstrap.
 
-```bash
-npm start
-```
+## Required environment variables
 
-The bot will still start without Cisoma if `CISOMA_API_KEY`, `CISOMA_API_URL`, and `CISOMA_MODEL` are not configured. Add the real values as secret environment variables in VeloHost.
+Existing:
 
-## Required values
+- `DISCORD_TOKEN`
+- `CLIENT_ID`
+- `GUILD_ID`
+- `MONGODB_URI`
 
-- `DISCORD_TOKEN`, `CLIENT_ID`, `GUILD_ID`, `MONGODB_URI` (existing bot variables)
-- `CISOMA_API_KEY` (your secret key)
-- `CISOMA_API_URL` (full chat-completions URL supplied by your Cisoma account)
-- `CISOMA_MODEL` (exact model ID enabled for your account)
-- `AI_UNKNOWN_CHANNEL_ID` (defaults to `1571927134224781572`)
+Inception:
+
+- `INCEPTION_API_KEY`
+- `INCEPTION_API_URL=https://api.inceptionlabs.ai/v1/chat/completions`
+- `INCEPTION_MODEL=mercury-3`
 
 Optional:
 
-- `AI_ASSISTANT_ROLE_IDS` comma-separated role IDs
+- `AI_UNKNOWN_CHANNEL_ID=1571927134224781572`
+- `AI_ASSISTANT_ROLE_IDS`
 - `ADMIN_ROLE_ID`
-- `AI_TIMEOUT_MS`, `AI_MAX_OUTPUT_TOKENS`
-- `AI_USER_RATE_PER_MINUTE`, `AI_GLOBAL_RATE_PER_MINUTE`, `AI_DAILY_USER_LIMIT`
-- `CISOMA_INPUT_USD_PER_1M`, `CISOMA_OUTPUT_USD_PER_1M`
-- `AI_FALLBACK_API_URL`, `AI_FALLBACK_API_KEY`, `AI_FALLBACK_MODEL`
-- `AI_SOURCES_REFRESH_HOURS`
+- `AI_TIMEOUT_MS=20000`
+- `AI_MAX_OUTPUT_TOKENS=500`
+- `AI_USER_RATE_PER_MINUTE=5`
+- `AI_GLOBAL_RATE_PER_MINUTE=20`
+- `AI_DAILY_USER_LIMIT=30`
+- `INCEPTION_INPUT_USD_PER_1M=0`
+- `INCEPTION_OUTPUT_USD_PER_1M=0`
 
-Enable **Message Content Intent** in Discord Developer Portal → Bot. Never commit the API key or put it in `index.js`.
+## Discord configuration
+
+Enable **Message Content Intent** in Discord Developer Portal → Bot. Grant View Channel, Read Message History, Send Messages, Embed Links, and permission to use application commands/review components in the relevant channels. Channel and role overwrites may block the bot even when gateway permissions exist.
+
+The bot responds only to explicit bot mentions and ignores bot-authored messages. It searches approved knowledge before calling Inception and sends unsupported or failed questions to channel `1571927134224781572` for review. Approve, Reject, and Pending remain available only to configured administrators and assistants.
 
 ## Verification
 
-Before production use, verify in the Cisoma dashboard:
-
-- the exact API base URL and chat-completions endpoint;
-- the exact model ID;
-- Bearer authentication format;
-- account free-credit status and expiration;
-- usage reporting fields and pricing.
-
-The public Cisoma documentation does not safely establish a hardcoded endpoint or model, so those values remain account-specific configuration.
+Run `npm test`. Run `npm run ai:diagnostic` from Pelican after setting `INCEPTION_API_KEY`; the diagnostic never prints the key. It makes one real test completion and reports HTTP/text status only. Restart the bot and verify startup logs, mention detection, unanswered reports, and donation/leaderboard behavior.
