@@ -1,13 +1,15 @@
 {
   "name": "roblox-guild-donations-bot",
-  "version": "1.0.0",
-  "description": "Bilingual Roblox guild donations and leaderboard Discord bot backed by MongoDB Atlas.",
+  "version": "1.1.1",
+  "description": "Bilingual Roblox guild donations bot with an optional Arise Crossover AI assistant.",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node ai/launcher.js",
+    "start:legacy": "node index.js",
+    "test": "node --test"
   },
   "engines": {
-    "node": ">=18.17.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "discord.js": "^14.16.3",
