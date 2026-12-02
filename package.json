@@ -1,11 +1,12 @@
 {
   "name": "roblox-guild-donations-bot",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Bilingual Roblox guild donations bot with an optional Arise Crossover AI assistant.",
   "main": "index.js",
   "scripts": {
     "start": "node ai/launcher.js",
-    "start:legacy": "node index.js"
+    "start:legacy": "node index.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20.0.0"
